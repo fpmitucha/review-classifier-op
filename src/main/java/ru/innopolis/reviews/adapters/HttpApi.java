@@ -7,7 +7,6 @@ import com.sun.net.httpserver.HttpServer;
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.util.Map;
-import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.logging.Logger;
@@ -17,7 +16,6 @@ import ru.innopolis.reviews.application.Metrics;
 
 public final class HttpApi implements AutoCloseable {
     private static final Logger LOG = Logger.getLogger(HttpApi.class.getName());
-    private static final Set<String> FIELDS = Set.of("reviewId", "text", "rating");
     private final HttpServer server;
     private final ExecutorService executor;
     private final ClassificationService service;
@@ -42,22 +40,23 @@ public final class HttpApi implements AutoCloseable {
         int status = 200;
         Object body;
         String path = exchange.getRequestURI().getPath();
+        String allowedMethod = switch (path) {
+            case "/health", "/metrics" -> "GET";
+            case "/reviews/classify" -> "POST";
+            default -> null;
+        };
         try {
-            if (path.equals("/health") || path.equals("/metrics")) {
-                if (!exchange.getRequestMethod().equals("GET")) {
-                    status = 405;
-                    exchange.getResponseHeaders().set("Allow", "GET");
-                    body = error("method_not_allowed", "Use GET");
-                } else {
-                    body = path.equals("/health") ? Map.of("status", "up") : metrics.snapshot();
-                }
-            } else if (!path.equals("/reviews/classify")) {
+            if (allowedMethod == null) {
                 status = 404;
                 body = error("not_found", "Unknown endpoint");
-            } else if (!exchange.getRequestMethod().equals("POST")) {
+            } else if (!allowedMethod.equals(exchange.getRequestMethod())) {
                 status = 405;
-                exchange.getResponseHeaders().set("Allow", "POST");
-                body = error("method_not_allowed", "Use POST");
+                exchange.getResponseHeaders().set("Allow", allowedMethod);
+                body = error("method_not_allowed", "Use " + allowedMethod);
+            } else if (path.equals("/health")) {
+                body = Map.of("status", "up");
+            } else if (path.equals("/metrics")) {
+                body = metrics.snapshot();
             } else if (!isJson(exchange.getRequestHeaders().getFirst("Content-Type"))) {
                 status = 415;
                 body = error("unsupported_media_type", "Content-Type must be application/json");
@@ -96,11 +95,11 @@ public final class HttpApi implements AutoCloseable {
     }
 
     private static void validateShape(JsonNode node) {
-        if (node == null || !node.isObject() || node.size() != FIELDS.size()
-                || !node.hasNonNull("reviewId") || !node.get("reviewId").isTextual()
-                || !node.hasNonNull("text") || !node.get("text").isTextual()
-                || !node.hasNonNull("rating") || !node.get("rating").isIntegralNumber()
-                || !node.get("rating").canConvertToInt()) {
+        if (node == null || !node.isObject() || node.size() != 3
+                || !node.path("reviewId").isTextual()
+                || !node.path("text").isTextual()
+                || !node.path("rating").isIntegralNumber()
+                || !node.path("rating").canConvertToInt()) {
             throw new InputException("Expected exactly reviewId (string), text (string), rating (integer)");
         }
     }

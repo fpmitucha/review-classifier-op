@@ -25,13 +25,11 @@ public final class FileAuditStore implements AuditStore {
 
     @Override
     public synchronized void append(AuditRecord record) {
-        try {
+        try (var channel = FileChannel.open(path, StandardOpenOption.WRITE, StandardOpenOption.APPEND)) {
             byte[] line = (Json.MAPPER.writeValueAsString(record) + "\n").getBytes(StandardCharsets.UTF_8);
-            try (var channel = FileChannel.open(path, StandardOpenOption.WRITE, StandardOpenOption.APPEND)) {
-                var buffer = ByteBuffer.wrap(line);
-                while (buffer.hasRemaining()) channel.write(buffer);
-                channel.force(true);
-            }
+            var buffer = ByteBuffer.wrap(line);
+            while (buffer.hasRemaining()) channel.write(buffer);
+            channel.force(true);
         } catch (IOException e) {
             throw new DependencyException("audit_unavailable", e);
         }
