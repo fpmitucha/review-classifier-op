@@ -71,8 +71,8 @@
   },
   {
     "path": "docs/quality-report.md",
-    "bytes": 4183,
-    "sha256": "32c44e510559ed8ad99dd44390622d4fec7d73ac3c9c52e762bcc61eab74ff05"
+    "bytes": 4268,
+    "sha256": "2b6ea22cee2d5d1b328c71cd184be1e0550b04561a8f38fce3b858c1020ab7b6"
   },
   {
     "path": "docs/rationale.md",
@@ -86,8 +86,8 @@
   },
   {
     "path": "docs/repository.md",
-    "bytes": 2836,
-    "sha256": "b4ae4df7962060b9c89e29c5937c30d9db62754b56908e082f960790f6aec544"
+    "bytes": 1622,
+    "sha256": "eda1eb305c5a78e8c78ce601b8eafeacf3f3ff8147ed8adefc40e74d4788b1ce"
   },
   {
     "path": "docs/requirements.md",
@@ -127,12 +127,12 @@
   {
     "path": "reports/http-example.json",
     "bytes": 421,
-    "sha256": "5ac8e38d3f71e1d1f5fa90103026e8dce4f024d2a7d3d1be17f20fb8849fcb8f"
+    "sha256": "5700584ad38f4bf00abd327e913f4d03924b863bef459ace7915bfb1f4edc2ea"
   },
   {
     "path": "reports/junit.xml",
-    "bytes": 6844,
-    "sha256": "5cdda08c6fa0b4833379dfe6ed3898887cce9e04a5bde9471fd423733a0031db"
+    "bytes": 7429,
+    "sha256": "78639b3c2e3d064f6c469c5f94367a691ffc55145cf42eab6bf4469b37dbc2d8"
   },
   {
     "path": "reports/mermaid-validation.json",
@@ -142,22 +142,22 @@
   {
     "path": "reports/openapi-validation.json",
     "bytes": 403,
-    "sha256": "c6a77275df07f87c6a9dacdd7e97606888003b459d43d942e77ac5d94151c465"
+    "sha256": "21a136147bc296e10c47730534495308015785fdf751af45e148daa539fa2609"
   },
   {
     "path": "reports/repository.json",
-    "bytes": 163,
-    "sha256": "59d1a317b4c929f81b0e34f3970ae9d621e2934aea0d29a7c81d7b03ba1ce593"
+    "bytes": 162,
+    "sha256": "220fa659b4d5eba56b9aefeb24de0faef8d58990fbfb0ebc9aee25e903207525"
   },
   {
     "path": "reports/smoke-load.json",
-    "bytes": 457,
-    "sha256": "793091fd30d5cc56dd56ff0c2e0525f5d3f8a41d684f12b651d2ca9d757ce0fe"
+    "bytes": 458,
+    "sha256": "d5362d6a888a9147ee5b1718a5d2a88f1f57d737539c2c105124ee24cba83c3c"
   },
   {
     "path": "reports/tests-summary.json",
     "bytes": 255,
-    "sha256": "e2b5aef15177239baf1f7ac5de16024bc2b1f9f1dcf785eeec2c1aae3a30ef26"
+    "sha256": "cf65889e75e03e9cf840fdd7fad5e61c6f159d59087930eb817dc9f05457beb4"
   },
   {
     "path": "scripts/build.sh",
@@ -196,8 +196,8 @@
   },
   {
     "path": "src/main/java/ru/innopolis/reviews/adapters/FileAuditStore.java",
-    "bytes": 1483,
-    "sha256": "74b0e63c6558d07010cf920d5f49a0d70c2ea271f6fe41bb686d788ae0889236"
+    "bytes": 1439,
+    "sha256": "ebe2f6e65d55c7ebfbe0e6ef79e934f6fe9850bdf4866c583f29ad675a892338"
   },
   {
     "path": "src/main/java/ru/innopolis/reviews/adapters/FileModelLoader.java",
@@ -206,8 +206,8 @@
   },
   {
     "path": "src/main/java/ru/innopolis/reviews/adapters/HttpApi.java",
-    "bytes": 5553,
-    "sha256": "c89f0fb7b24fd839e7cdf7d03b76722cef50ca01d162eb04fb4b2a06c632594e"
+    "bytes": 5282,
+    "sha256": "3fe837dda2e596222373acd0f7d03df7bdc40803c3d7d6d5c113bfb313de9fdb"
   },
   {
     "path": "src/main/java/ru/innopolis/reviews/adapters/HttpQualityNotifier.java",
@@ -311,7 +311,7 @@
   },
   {
     "path": "src/test/java/ru/innopolis/reviews/HttpIntegrationTest.java",
-    "bytes": 9827,
-    "sha256": "a7d575627680d3df8414a7ffd987f57a8dee1e6fccf605ae4028437ae53d00ff"
+    "bytes": 10616,
+    "sha256": "d5072930330dd689ad169da2116d0a4eaa59ee77bcee5f9233ed048dac608f06"
   }
 ]

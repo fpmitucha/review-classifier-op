@@ -1,66 +1,71 @@
 <?xml version='1.0' encoding='utf-8'?>
 <testsuites>
-  <testsuite name="JUnit Jupiter" tests="61" skipped="0" failures="0" errors="0" time="1.919" timestamp="2026-12-11T16:11:49">
-    <testcase name="auditFailure()" classname="ru.innopolis.reviews.AdapterTest" time="0.004" />
+  <testsuite name="JUnit Jupiter" tests="66" skipped="0" failures="0" errors="0" time="1.969" timestamp="2026-12-11T18:22:01">
+    <testcase name="auditFailure()" classname="ru.innopolis.reviews.AdapterTest" time="0.006" />
     <testcase name="configurationOverride()" classname="ru.innopolis.reviews.AdapterTest" time="0" />
     <testcase name="criticalByRating(int, boolean)[5]" classname="ru.innopolis.reviews.DomainTest" time="0" />
-    <testcase name="dependencyFailureAndRecovery()" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.025" />
+    <testcase name="dependencyFailureAndRecovery()" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.029" />
     <testcase name="criticalByRating(int, boolean)[4]" classname="ru.innopolis.reviews.DomainTest" time="0" />
     <testcase name="criticalByRating(int, boolean)[3]" classname="ru.innopolis.reviews.DomainTest" time="0" />
     <testcase name="criticalByRating(int, boolean)[2]" classname="ru.innopolis.reviews.DomainTest" time="0" />
     <testcase name="criticalByRating(int, boolean)[1]" classname="ru.innopolis.reviews.DomainTest" time="0.001" />
+    <testcase name="malformedRequests(String)[15]" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.007" />
+    <testcase name="malformedRequests(String)[14]" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.008" />
     <testcase name="invalidModel(String)[5]" classname="ru.innopolis.reviews.AdapterTest" time="0" />
     <testcase name="invalidModel(String)[6]" classname="ru.innopolis.reviews.AdapterTest" time="0" />
-    <testcase name="invalidModel(String)[3]" classname="ru.innopolis.reviews.AdapterTest" time="0.001" />
-    <testcase name="invalidModel(String)[4]" classname="ru.innopolis.reviews.AdapterTest" time="0.001" />
-    <testcase name="invalidModel(String)[1]" classname="ru.innopolis.reviews.AdapterTest" time="0.001" />
+    <testcase name="invalidModel(String)[3]" classname="ru.innopolis.reviews.AdapterTest" time="0" />
+    <testcase name="invalidModel(String)[4]" classname="ru.innopolis.reviews.AdapterTest" time="0" />
+    <testcase name="invalidModel(String)[1]" classname="ru.innopolis.reviews.AdapterTest" time="0" />
     <testcase name="invalidModel(String)[2]" classname="ru.innopolis.reviews.AdapterTest" time="0.001" />
+    <testcase name="malformedRequests(String)[11]" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.01" />
     <testcase name="failedAuditIsNotReportedAsSuccess()" classname="ru.innopolis.reviews.DomainTest" time="0" />
-    <testcase name="malformedRequests(String)[10]" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.01" />
+    <testcase name="malformedRequests(String)[10]" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.009" />
+    <testcase name="malformedRequests(String)[13]" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.007" />
+    <testcase name="malformedRequests(String)[12]" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.009" />
     <testcase name="invalidWeights()" classname="ru.innopolis.reviews.DomainTest" time="0" />
     <testcase name="invalidId(String)[5]" classname="ru.innopolis.reviews.DomainTest" time="0" />
     <testcase name="invalidId(String)[4]" classname="ru.innopolis.reviews.DomainTest" time="0" />
     <testcase name="invalidId(String)[3]" classname="ru.innopolis.reviews.DomainTest" time="0" />
     <testcase name="invalidRating(int)[1]" classname="ru.innopolis.reviews.DomainTest" time="0" />
     <testcase name="invalidId(String)[2]" classname="ru.innopolis.reviews.DomainTest" time="0" />
-    <testcase name="invalidId(String)[1]" classname="ru.innopolis.reviews.DomainTest" time="0.001" />
+    <testcase name="invalidId(String)[1]" classname="ru.innopolis.reviews.DomainTest" time="0" />
     <testcase name="invalidRating(int)[3]" classname="ru.innopolis.reviews.DomainTest" time="0" />
-    <testcase name="noRawTextInAuditOrErrorsOrLogs()" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.023" />
+    <testcase name="noRawTextInAuditOrErrorsOrLogs()" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.016" />
     <testcase name="invalidRating(int)[2]" classname="ru.innopolis.reviews.DomainTest" time="0" />
     <testcase name="loadModel()" classname="ru.innopolis.reviews.AdapterTest" time="0" />
-    <testcase name="qualityTimeout()" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.534" />
+    <testcase name="qualityTimeout()" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.52" />
     <testcase name="unicodeLength()" classname="ru.innopolis.reviews.DomainTest" time="0.001" />
     <testcase name="classification(String, String, double)[4]" classname="ru.innopolis.reviews.DomainTest" time="0" />
     <testcase name="classification(String, String, double)[5]" classname="ru.innopolis.reviews.DomainTest" time="0" />
-    <testcase name="classification(String, String, double)[1]" classname="ru.innopolis.reviews.DomainTest" time="0.004" />
+    <testcase name="classification(String, String, double)[1]" classname="ru.innopolis.reviews.DomainTest" time="0.009" />
     <testcase name="classification(String, String, double)[2]" classname="ru.innopolis.reviews.DomainTest" time="0" />
     <testcase name="classification(String, String, double)[3]" classname="ru.innopolis.reviews.DomainTest" time="0" />
-    <testcase name="criticalRequestReachesQualityService()" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.019" />
+    <testcase name="criticalRequestReachesQualityService()" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.02" />
     <testcase name="invalidText(String)[4]" classname="ru.innopolis.reviews.DomainTest" time="0" />
-    <testcase name="routingAndContentType()" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.015" />
+    <testcase name="routingAndContentType()" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.014" />
     <testcase name="modelIsImmutable()" classname="ru.innopolis.reviews.DomainTest" time="0" />
     <testcase name="invalidText(String)[5]" classname="ru.innopolis.reviews.DomainTest" time="0" />
     <testcase name="missingModel()" classname="ru.innopolis.reviews.AdapterTest" time="0" />
     <testcase name="invalidText(String)[1]" classname="ru.innopolis.reviews.DomainTest" time="0" />
     <testcase name="invalidText(String)[2]" classname="ru.innopolis.reviews.DomainTest" time="0" />
     <testcase name="invalidText(String)[3]" classname="ru.innopolis.reviews.DomainTest" time="0" />
-    <testcase name="rejectsLongTextAndLargeBody()" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.014" />
+    <testcase name="rejectsLongTextAndLargeBody()" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.011" />
     <testcase name="missingRating()" classname="ru.innopolis.reviews.DomainTest" time="0" />
     <testcase name="malformedRequests(String)[9]" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.009" />
-    <testcase name="successfulRequest()" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.012" />
-    <testcase name="concurrentRequestsAndMetrics()" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.605" />
-    <testcase name="malformedRequests(String)[1]" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.016" />
+    <testcase name="successfulRequest()" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.013" />
+    <testcase name="concurrentRequestsAndMetrics()" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.627" />
+    <testcase name="malformedRequests(String)[1]" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.014" />
     <testcase name="malformedRequests(String)[2]" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.011" />
-    <testcase name="malformedRequests(String)[3]" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.011" />
-    <testcase name="malformedRequests(String)[4]" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.01" />
+    <testcase name="malformedRequests(String)[3]" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.009" />
+    <testcase name="malformedRequests(String)[4]" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.009" />
     <testcase name="malformedRequests(String)[5]" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.008" />
-    <testcase name="malformedRequests(String)[6]" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.01" />
-    <testcase name="malformedRequests(String)[7]" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.01" />
+    <testcase name="malformedRequests(String)[6]" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.007" />
+    <testcase name="malformedRequests(String)[7]" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.008" />
     <testcase name="failedNotificationIsNotReportedAsSuccess()" classname="ru.innopolis.reviews.DomainTest" time="0" />
-    <testcase name="malformedRequests(String)[8]" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.01" />
+    <testcase name="malformedRequests(String)[8]" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.008" />
     <testcase name="thresholdBoundary()" classname="ru.innopolis.reviews.DomainTest" time="0" />
-    <testcase name="concurrentAppendAndRestart()" classname="ru.innopolis.reviews.AdapterTest" time="0.447" />
-    <testcase name="configurationRejectsBadValues()" classname="ru.innopolis.reviews.AdapterTest" time="0.002" />
-    <testcase name="rejectsTrailingJson()" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.013" />
+    <testcase name="concurrentAppendAndRestart()" classname="ru.innopolis.reviews.AdapterTest" time="0.46" />
+    <testcase name="configurationRejectsBadValues()" classname="ru.innopolis.reviews.AdapterTest" time="0.001" />
+    <testcase name="rejectsTrailingJson()" classname="ru.innopolis.reviews.HttpIntegrationTest" time="0.009" />
   </testsuite>
 </testsuites>

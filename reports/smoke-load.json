@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-11T13:11:50.475263+00:00",
+  "timestamp": "2026-12-11T15:22:02.313119+00:00",
   "os": "Darwin",
   "architecture": "arm64",
   "smoke": "passed",
@@ -8,11 +8,11 @@
     "requests": 600,
     "target_rps": 10,
     "concurrency_limit": 8,
-    "elapsed_s": 59.916,
+    "elapsed_s": 59.919,
     "errors": 0,
-    "p50_ms": 10.376,
-    "p95_ms": 15.734,
-    "max_ms": 31.86,
+    "p50_ms": 14.702,
+    "p95_ms": 18.956,
+    "max_ms": 37.887,
     "rating": 5,
     "text": "Отличный товар, спасибо!"
   },
