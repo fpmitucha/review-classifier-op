@@ -1,0 +1,175 @@
+openapi: 3.0.3
+info:
+  title: Review Classifier
+  version: 1.0.0
+  description: >-
+    Учебный сервис варианта 1. Тональность и критичность независимы.
+    Ответ 200 подтверждает запись аудита и, для рейтинга 1–2, прием события службой качества.
+    Демонстрационный словарь не обладает подтвержденной точностью 89%.
+servers:
+  - url: http://127.0.0.1:8080
+    description: Локальный запуск. Для внешнего доступа необходим шлюз с TLS и контролем доступа.
+paths:
+  /reviews/classify:
+    post:
+      operationId: classifyReview
+      summary: Классифицировать отзыв и обработать признак критичности
+      description: >-
+        Размер тела по умолчанию не более 65536 байт. При повторе после 500 используется
+        тот же reviewId. Доставка в службу качества допускает повторы; получатель
+        устраняет дубли по Idempotency-Key. Перенос произвольных полей не поддерживается.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewRequest'
+            examples:
+              critical:
+                value:
+                  reviewId: 070d70a0-c489-42a8-88d2-8d85c93c501b
+                  text: Товар ужасный, сломался через день!
+                  rating: 1
+              regular:
+                value:
+                  reviewId: 170d70a0-c489-42a8-88d2-8d85c93c501b
+                  text: Отличный товар, спасибо!
+                  rating: 5
+      responses:
+        '200':
+          description: Обработка, доставка при необходимости и аудит завершены
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClassificationResult'
+              examples:
+                critical:
+                  value:
+                    reviewId: 070d70a0-c489-42a8-88d2-8d85c93c501b
+                    sentiment: negative
+                    score: -6
+                    rating: 1
+                    critical: true
+                    notification: sent
+                    modelVersion: demo-lexicon-v1
+                regular:
+                  value:
+                    reviewId: 170d70a0-c489-42a8-88d2-8d85c93c501b
+                    sentiment: positive
+                    score: 3
+                    rating: 5
+                    critical: false
+                    notification: not_required
+                    modelVersion: demo-lexicon-v1
+        '400':
+          description: Неверный JSON, тип поля, UUID, рейтинг или длина текста
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: invalid_request
+                message: rating must be an integer from 1 to 5
+        '413':
+          description: Тело запроса превышает установленный лимит
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '415':
+          description: Content-Type не равен application/json
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Отказ модели, службы качества, аудита или непредвиденная ошибка
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: processing_failed
+                message: Processing failed; retry with the same reviewId
+  /health:
+    get:
+      operationId: getHealth
+      summary: Проверить работу HTTP-процесса
+      description: Liveness-проверка; не проверяет доступность получателя уведомлений.
+      responses:
+        '200':
+          description: Процесс отвечает
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [status]
+                properties:
+                  status:
+                    type: string
+                    enum: [up]
+  /metrics:
+    get:
+      operationId: getMetrics
+      summary: Счетчики запросов классификации с момента старта
+      description: Накопительные счетчики; в процессе параллельной обработки снимок не атомарен.
+      responses:
+        '200':
+          description: Счетчики без текстов отзывов
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [requests, clientErrors, serverErrors, durationNanos]
+                properties:
+                  requests: {type: integer, format: int64, minimum: 0}
+                  clientErrors: {type: integer, format: int64, minimum: 0}
+                  serverErrors: {type: integer, format: int64, minimum: 0}
+                  durationNanos: {type: integer, format: int64, minimum: 0}
+components:
+  schemas:
+    ReviewRequest:
+      type: object
+      additionalProperties: false
+      required: [reviewId, text, rating]
+      properties:
+        reviewId:
+          type: string
+          format: uuid
+          pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$'
+          description: Идентификатор исходного отзыва в магазине; не телефон и не email.
+        text:
+          type: string
+          minLength: 1
+          maxLength: 5000
+          description: Текст не может состоять только из пробельных символов. Длина измеряется в Unicode code points.
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+          description: Значения 1 и 2 означают критический отзыв.
+    ClassificationResult:
+      type: object
+      additionalProperties: false
+      required: [reviewId, sentiment, score, rating, critical, notification, modelVersion]
+      properties:
+        reviewId: {type: string, format: uuid}
+        sentiment: {type: string, enum: [positive, negative]}
+        score: {type: number, format: double}
+        rating: {type: integer, minimum: 1, maximum: 5}
+        critical: {type: boolean}
+        notification: {type: string, enum: [sent, not_required]}
+        modelVersion: {type: string, minLength: 1, maxLength: 64}
+    Error:
+      type: object
+      additionalProperties: false
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          enum: [invalid_request, invalid_json, payload_too_large, unsupported_media_type, processing_failed, method_not_allowed, not_found]
+        message:
+          type: string
+          description: Диагностическое сообщение без исходного текста, внутренних путей и stack trace.

@@ -1,0 +1,29 @@
+# Требования и критерии приемки
+
+Вход: паспорт проекта варианта 1. Числа 10 000 отзывов/сутки, 15 минут и 89% взяты из бизнес-кейса. Лимиты API, нагрузочный профиль и стратегия доставки — проектные решения, а не утвержденные преподавателем показатели.
+
+| ID | Тип | Требование | Acceptance criteria | Компонент | Backlog | Проверка |
+| --- | --- | --- | --- | --- | --- | --- |
+| FR01 | Функциональное | Принимать ровно reviewId, text, rating; UUID канонический, text непустой ≤5000 code points, rating — integer 1–5 | При валидном объекте обработка продолжается. Неполные, лишние, дублирующиеся поля и неверные типы дают 400 без побочных эффектов | HttpApi + RequestValidator | B06 | DomainTest.invalidText, invalidId, invalidRating, missingRating, unicodeLength; HttpIntegrationTest.malformedRequests |
+| FR02 | Функциональное | Нормализовать NFC и регистр, суммировать веса Unicode-слов; score > threshold означает positive, иначе negative | Для весов хороший=2, брак=-3: «ХОРОШИЙ!!!» → 2/positive, «неизвестно» → 0/negative | WeightedModel | B05 | DomainTest.classification, thresholdBoundary |
+| FR03 | Функциональное | Считать критическими рейтинги 1 и 2 независимо от тональности | Для положительного текста при rating=2 critical=true; при rating=3 false | ClassificationService | B07 | DomainTest.criticalByRating |
+| FR04 | Функциональное | Для критических отзывов отправлять HTTP-событие с Idempotency-Key=reviewId | При 2xx получателя продолжить; при 5xx/тайм-ауте вернуть 500. Для rating≥3 вызова нет | HttpQualityNotifier | B07 | HttpIntegrationTest.criticalRequestReachesQualityService, dependencyFailureAndRecovery, qualityTimeout, successfulRequest |
+| FR05 | Функциональное | До успешного ответа дописывать AuditRecord: время UTC и результат без исходного текста | После n успешных запросов присутствуют n новых целых строк; старые записи не стираются | FileAuditStore | B07 | AdapterTest.concurrentAppendAndRestart, auditFailure; HttpIntegrationTest.successfulRequest |
+| FR06 | Функциональное | Возвращать единый JSON code/message для ошибок; 400 для входа, 500 для отказа обработки | Неверный запрос дает 400, сбой зависимости — 500; ответ не содержит текста или stack trace | HttpApi | B06 | HttpIntegrationTest.malformedRequests, dependencyFailureAndRecovery, noRawTextInAuditOrErrorsOrLogs |
+| FR07 | Функциональное | Загружать модель один раз при старте; настройки брать из properties с переопределением ENV | Неизвестный/пустой/некорректный файл останавливает запуск; SERVER_PORT из ENV имеет приоритет | Config + FileModelLoader + Main | B04 | AdapterTest.loadModel, missingModel, invalidModel, configurationOverride, configurationRejectsBadValues |
+| FR08 | Функциональное | Предоставлять GET /health и GET /metrics | health=up; после 80 завершенных запросов счетчик requests=80, serverErrors=0 | HttpApi + InMemoryMetrics | B09 | HttpIntegrationTest.routingAndContentType, concurrentRequestsAndMetrics |
+| FR09 | Функциональное | Принимать application/json; ограничивать размер тела 65536 байт по умолчанию | Другой Content-Type → 415; превышение лимита → 413; лишний JSON после первого → 400 | HttpApi | B06 | HttpIntegrationTest.routingAndContentType, rejectsLongTextAndLargeBody, rejectsTrailingJson |
+| NFR01 | Нефункциональное | QA1: p95 ≤500 мс на локальном профиле 600 обычных запросов за 60 секунд | 10 запросов/с, 0 ошибок; измерить p50/p95/max и указать среду | HttpApi + FileAuditStore | B09 | scripts/smoke.py --load |
+| NFR02 | Нефункциональное | QA2: отказ получателя не завершает процесс; сетевой тайм-аут задается конфигурацией | 500 при отказе, 200 после восстановления без перезапуска; стандартный тайм-аут 2000 мс | HttpQualityNotifier + HttpApi | B08 | HttpIntegrationTest.dependencyFailureAndRecovery, qualityTimeout |
+| NFR03 | Нефункциональное | QA3: не сохранять и не журналировать исходный текст | Контрольная строка отсутствует в журнале, ошибке, событии и логе при успехе и отказе | AuditRecord + HttpApi + HttpQualityNotifier | B07 | HttpIntegrationTest.noRawTextInAuditOrErrorsOrLogs |
+| NFR04 | Нефункциональное | QA4: целостный append при параллельных запросах одного процесса | 100 вызовов →100 уникальных JSON-строк; повторное открытие добавляет строку без стирания | FileAuditStore | B08 | AdapterTest.concurrentAppendAndRestart; HttpIntegrationTest.concurrentRequestsAndMetrics |
+| NFR05 | Нефункциональное | QA5: воспроизводимая сборка на Java 21 без локальных абсолютных путей | Сборка чистой копии по README, сверка SHA-256 зависимостей, ENV override | scripts/build.sh + Config | B04, B10 | scripts/test.sh; AdapterTest.configurationOverride |
+| NFR06 | Нефункциональное | QA6: бизнес-алгоритм независим от HTTP и файлов; зависимости подставляются через порты | Unit-тесты без HTTP/файлов; компиляция -Xlint:all -Werror | Domain + Application | B05 | DomainTest; javac -Xlint:all -Werror |
+| NFR07 | Нефункциональное | QA7: версия модели в каждом успешном ответе, неизменяемые конечные веса | modelVersion=test-v1 на фикстуре; изменение исходной Map не изменяет модель; NaN/дубли отклоняются | WeightedModel + FileModelLoader | B04, B05 | DomainTest.classification, modelIsImmutable; AdapterTest.invalidModel |
+| NFR08 | Нефункциональное | QA8: диагностика без данных отзыва | health и счетчики доступны; снимок метрик не содержит reviewId или text | InMemoryMetrics | B09 | HttpIntegrationTest.concurrentRequestsAndMetrics, routingAndContentType |
+
+## Разделение утверждений
+
+Требования описывают проверяемое поведение сервиса. Ограничения C1–C2 задают рамки реализации. Допущения A1–A3 относятся к внешней системе и нуждаются в согласовании. Они не считаются результатом проведенного интервью. Журнал находится в [assumptions-decisions.md](assumptions-decisions.md).
+
+Источник задания: https://moodle.innopolis.university/mod/assign/view.php?id=159218
