@@ -94,6 +94,11 @@ class HttpIntegrationTest {
     }
     @ParameterizedTest @ValueSource(strings = {"", "{", "[]", "null", "{}",
             "{\"reviewId\":\"x\",\"text\":\"ok\",\"rating\":5}",
+            "{\"reviewId\":null,\"text\":\"ok\",\"rating\":5}",
+            "{\"reviewId\":\"070d70a0-c489-42a8-88d2-8d85c93c501b\",\"text\":null,\"rating\":5}",
+            "{\"reviewId\":\"070d70a0-c489-42a8-88d2-8d85c93c501b\",\"text\":\"ok\",\"rating\":null}",
+            "{\"reviewId\":\"070d70a0-c489-42a8-88d2-8d85c93c501b\",\"text\":\"ok\"}",
+            "{\"reviewId\":\"070d70a0-c489-42a8-88d2-8d85c93c501b\",\"text\":\"ok\",\"rating\":2147483648}",
             "{\"reviewId\":\"070d70a0-c489-42a8-88d2-8d85c93c501b\",\"text\":\"ok\",\"rating\":\"5\"}",
             "{\"reviewId\":\"070d70a0-c489-42a8-88d2-8d85c93c501b\",\"text\":\"ok\",\"rating\":1.2}",
             "{\"reviewId\":\"070d70a0-c489-42a8-88d2-8d85c93c501b\",\"text\":\"ok\",\"rating\":5,\"extra\":true}",
@@ -114,9 +119,15 @@ class HttpIntegrationTest {
     }
     @Test void routingAndContentType() throws Exception {
         assertEquals(415, send("POST", "/reviews/classify", body("хороший", 5), "text/plain").statusCode());
-        assertEquals(405, send("GET", "/reviews/classify", "", "application/json").statusCode());
+        var wrongMethod = send("GET", "/reviews/classify", "", "application/json");
+        assertEquals(405, wrongMethod.statusCode());
+        assertEquals("POST", wrongMethod.headers().firstValue("Allow").orElseThrow());
         assertEquals(404, send("POST", "/missing", "", "application/json").statusCode());
-        assertEquals(405, send("POST", "/health", "", "application/json").statusCode());
+        for (String endpoint : List.of("/health", "/metrics")) {
+            var response = send("POST", endpoint, "", "application/json");
+            assertEquals(405, response.statusCode());
+            assertEquals("GET", response.headers().firstValue("Allow").orElseThrow());
+        }
         assertEquals(200, send("GET", "/health", "", "application/json").statusCode());
     }
     @Test void dependencyFailureAndRecovery() throws Exception {
