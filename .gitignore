@@ -1,0 +1,7 @@
+target/
+var/
+.DS_Store
+.idea/
+*.iml
+.env
+__pycache__/
