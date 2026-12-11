@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-12-11T13:11:50.475263+00:00",
+  "os": "Darwin",
+  "architecture": "arm64",
+  "smoke": "passed",
+  "critical_event_delivered": true,
+  "load": {
+    "requests": 600,
+    "target_rps": 10,
+    "concurrency_limit": 8,
+    "elapsed_s": 59.916,
+    "errors": 0,
+    "p50_ms": 10.376,
+    "p95_ms": 15.734,
+    "max_ms": 31.86,
+    "rating": 5,
+    "text": "Отличный товар, спасибо!"
+  },
+  "audit_excludes_text": true
+}

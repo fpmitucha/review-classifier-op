@@ -1,0 +1,10 @@
+{
+  "os": "Darwin",
+  "osVersion": "26.5.1",
+  "architecture": "arm64",
+  "cpuAndMemory": "Not available in restricted runtime",
+  "binding": "127.0.0.1",
+  "serverThreads": 8,
+  "qualityReceiver": "local demonstration stub",
+  "jdk": "Eclipse Temurin 21.0.13.1+2-LTS"
+}

@@ -1,0 +1,17 @@
+{
+  "request": {
+    "reviewId": "6931c3c9-132a-44db-8d6c-8e388b56429a",
+    "text": "Товар ужасный, сломался через день!",
+    "rating": 1
+  },
+  "status": 200,
+  "response": {
+    "reviewId": "6931c3c9-132a-44db-8d6c-8e388b56429a",
+    "sentiment": "negative",
+    "score": -6.0,
+    "rating": 1,
+    "critical": true,
+    "notification": "sent",
+    "modelVersion": "demo-lexicon-v1"
+  }
+}

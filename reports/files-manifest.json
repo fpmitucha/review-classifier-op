@@ -1,0 +1,317 @@
+[
+  {
+    "path": ".gitignore",
+    "bytes": 54,
+    "sha256": "103a11a626886e1f11006f625a321b93c6092f045f2894f4f43f1909e155e976"
+  },
+  {
+    "path": "README.md",
+    "bytes": 11508,
+    "sha256": "4d301b3b9c26e9c68fa40f5ee9e253c1404ef4c2dc44537648dc1d236bcb03e4"
+  },
+  {
+    "path": "config/application.properties",
+    "bytes": 276,
+    "sha256": "6d093df2eee129e90bc8ea199df0a6aa6e4944f5c7ed883c36d868ee7470c916"
+  },
+  {
+    "path": "config/demo-model.tsv",
+    "bytes": 393,
+    "sha256": "7e0da30f6265c2344e6381753ff52451b20086d05d6bce599d08e33f73e4f5b7"
+  },
+  {
+    "path": "dependencies.lock.json",
+    "bytes": 1089,
+    "sha256": "410678add76bfc94eb510d99ac88e580685ed6aa53c82e5213ac195169a3e056"
+  },
+  {
+    "path": "docs/assumptions-decisions.md",
+    "bytes": 6588,
+    "sha256": "47940acac8e8b5c95c8ed1567407ddeb1f1d9a0a10d706f449742897971c4c73"
+  },
+  {
+    "path": "docs/c4-component.md",
+    "bytes": 2500,
+    "sha256": "f42c23114914074d928755f58af6817467172fa62f4750ef9ad48907cfdc1f5f"
+  },
+  {
+    "path": "docs/c4-container.md",
+    "bytes": 2755,
+    "sha256": "7fb138a426ca99d9477e4d159c1eed0e661c7e92f7b76b3e77109078ab8b6cab"
+  },
+  {
+    "path": "docs/explanations.md",
+    "bytes": 6926,
+    "sha256": "4c44cf2e484abebb259374b0c68c8c8fc43a7698e0b4148bb2aa413480c2ec44"
+  },
+  {
+    "path": "docs/layered-architecture.md",
+    "bytes": 3300,
+    "sha256": "cb726a36780fe8690914cedd91963fe7706913f14c087d01025ef20c1990b3ac"
+  },
+  {
+    "path": "docs/openapi.yaml",
+    "bytes": 7794,
+    "sha256": "6ae752da7177a25873dc1654a1179c517bbddacafda92c1e4269216c86694a68"
+  },
+  {
+    "path": "docs/project-passport.md",
+    "bytes": 11658,
+    "sha256": "23bdc488dd1b0ba03e6725d2d6afdbb1964c51698e6633b3a58638765cdadd12"
+  },
+  {
+    "path": "docs/project-passport.xlsx",
+    "bytes": 19932,
+    "sha256": "122083e0b992232edff416b9e025ebe2b88172315351dfc0a60428ee2f6c8f19"
+  },
+  {
+    "path": "docs/prototype-review.md",
+    "bytes": 2384,
+    "sha256": "305f0e49b02ab8c17cc7544fc9d35f249591ea076c24106f89b9a5654aad882b"
+  },
+  {
+    "path": "docs/quality-report.md",
+    "bytes": 4183,
+    "sha256": "32c44e510559ed8ad99dd44390622d4fec7d73ac3c9c52e762bcc61eab74ff05"
+  },
+  {
+    "path": "docs/rationale.md",
+    "bytes": 8404,
+    "sha256": "d0884eb944e4e59abb9fd3d9d7d7e4fd96510fa2298d3aac1145e5a24032791b"
+  },
+  {
+    "path": "docs/release-notes.md",
+    "bytes": 2009,
+    "sha256": "ce350480697c4117325ccf87c97956c118693a56bcf449269dcfcd4b1bf63b1e"
+  },
+  {
+    "path": "docs/repository.md",
+    "bytes": 2836,
+    "sha256": "b4ae4df7962060b9c89e29c5937c30d9db62754b56908e082f960790f6aec544"
+  },
+  {
+    "path": "docs/requirements.md",
+    "bytes": 8254,
+    "sha256": "ff75a91aa5bc48903e3e0485078bd1b7468227dd73625906fca75f2b8459ebac"
+  },
+  {
+    "path": "docs/testing.md",
+    "bytes": 5501,
+    "sha256": "7649c1625b1f97a1509ecdc5f561b07b41272f8c9ff3e3d8d16bc9043cf5a2c5"
+  },
+  {
+    "path": "docs/traceability.md",
+    "bytes": 4767,
+    "sha256": "adaee5d13158048b4d323cc095aba73f56bb6c59fa1d65856f21a48e7d5b758c"
+  },
+  {
+    "path": "original/ReviewClassifier.java",
+    "bytes": 1485,
+    "sha256": "ac9bbf629435e5ed6dcb81c2e49ba0d885e97bf3d338eaaf4aa3c1ba444b880d"
+  },
+  {
+    "path": "pom.xml",
+    "bytes": 1281,
+    "sha256": "0d796f88b275346060474c74d2f2c69c5276862cf76553c6eabf42eeb813603b"
+  },
+  {
+    "path": "reports/clean-build.json",
+    "bytes": 255,
+    "sha256": "26a680f3d1163063834e1e1fee8e3a3d8fc5e89516c4e999ba60433672b0eead"
+  },
+  {
+    "path": "reports/environment.json",
+    "bytes": 271,
+    "sha256": "b278da989e1c55b0d5c4db0948e4ee9c48bc1ce3b198cb70c6f7085ece8d7987"
+  },
+  {
+    "path": "reports/http-example.json",
+    "bytes": 421,
+    "sha256": "5ac8e38d3f71e1d1f5fa90103026e8dce4f024d2a7d3d1be17f20fb8849fcb8f"
+  },
+  {
+    "path": "reports/junit.xml",
+    "bytes": 6844,
+    "sha256": "5cdda08c6fa0b4833379dfe6ed3898887cce9e04a5bde9471fd423733a0031db"
+  },
+  {
+    "path": "reports/mermaid-validation.json",
+    "bytes": 408,
+    "sha256": "68a391c28fba7f10040affe3d313562041dc9b2fbb2d56bd90338b4b67c0ae3e"
+  },
+  {
+    "path": "reports/openapi-validation.json",
+    "bytes": 403,
+    "sha256": "c6a77275df07f87c6a9dacdd7e97606888003b459d43d942e77ac5d94151c465"
+  },
+  {
+    "path": "reports/repository.json",
+    "bytes": 163,
+    "sha256": "59d1a317b4c929f81b0e34f3970ae9d621e2934aea0d29a7c81d7b03ba1ce593"
+  },
+  {
+    "path": "reports/smoke-load.json",
+    "bytes": 457,
+    "sha256": "793091fd30d5cc56dd56ff0c2e0525f5d3f8a41d684f12b651d2ca9d757ce0fe"
+  },
+  {
+    "path": "reports/tests-summary.json",
+    "bytes": 255,
+    "sha256": "e2b5aef15177239baf1f7ac5de16024bc2b1f9f1dcf785eeec2c1aae3a30ef26"
+  },
+  {
+    "path": "scripts/build.sh",
+    "bytes": 473,
+    "sha256": "0425e7f526226c6ef4ccd7f85cde88cdd86e0110cc3533be96c73145a8a8bd95"
+  },
+  {
+    "path": "scripts/fetch_deps.py",
+    "bytes": 831,
+    "sha256": "2040fd1667a52c57617f8e0506f35ecf014af2bbb236a20f046f2d812d462a0d"
+  },
+  {
+    "path": "scripts/quality_stub.py",
+    "bytes": 1823,
+    "sha256": "25e6471f4a3deb7f21f96c19b2630644a4e87aa471bebd07298a3bc2af2132e4"
+  },
+  {
+    "path": "scripts/run.sh",
+    "bytes": 286,
+    "sha256": "414993d9072614649c771cb1179738a3fd0e30c8ed37c0215107c663d81ef39d"
+  },
+  {
+    "path": "scripts/smoke.py",
+    "bytes": 5782,
+    "sha256": "709305602f003a280008e846dd6324f0cff1ff426b637c434e3f95c0e8f3149f"
+  },
+  {
+    "path": "scripts/test.sh",
+    "bytes": 624,
+    "sha256": "20ac0c1c6ff10b9475ffef97fe36b695b04d9630ded92eea77ec62d88bc90b62"
+  },
+  {
+    "path": "scripts/test_report.py",
+    "bytes": 1642,
+    "sha256": "06769687a987e768558ea06f09e17d7176ce03c4e4bc74f1af36e7c244561136"
+  },
+  {
+    "path": "src/main/java/ru/innopolis/reviews/adapters/FileAuditStore.java",
+    "bytes": 1483,
+    "sha256": "74b0e63c6558d07010cf920d5f49a0d70c2ea271f6fe41bb686d788ae0889236"
+  },
+  {
+    "path": "src/main/java/ru/innopolis/reviews/adapters/FileModelLoader.java",
+    "bytes": 1509,
+    "sha256": "05cda3005eeed62f5b6b4a8f6a1f08a36aff5d96f14ca5500ff34ea38c95ff83"
+  },
+  {
+    "path": "src/main/java/ru/innopolis/reviews/adapters/HttpApi.java",
+    "bytes": 5553,
+    "sha256": "c89f0fb7b24fd839e7cdf7d03b76722cef50ca01d162eb04fb4b2a06c632594e"
+  },
+  {
+    "path": "src/main/java/ru/innopolis/reviews/adapters/HttpQualityNotifier.java",
+    "bytes": 1721,
+    "sha256": "f5c7ef2367da9938cc723f4d3d1b532e2ea4c5149d167f51d8e6699ca6f48ba4"
+  },
+  {
+    "path": "src/main/java/ru/innopolis/reviews/adapters/InMemoryMetrics.java",
+    "bytes": 924,
+    "sha256": "6754659cf2a4e640bfaa48fa8f9a7d32c9dcbb4ff071bc9e2667149fab7a5025"
+  },
+  {
+    "path": "src/main/java/ru/innopolis/reviews/adapters/Json.java",
+    "bytes": 536,
+    "sha256": "8ea6b0edb38226a70e9276adf6f7f71fc420a34576b9f88ab2dafd063bb59a7f"
+  },
+  {
+    "path": "src/main/java/ru/innopolis/reviews/application/AuditRecord.java",
+    "bytes": 107,
+    "sha256": "381a931744ef61992e1f484967981a8e132ae0c625e8308b0c0c83d03f0dc1c4"
+  },
+  {
+    "path": "src/main/java/ru/innopolis/reviews/application/AuditStore.java",
+    "bytes": 112,
+    "sha256": "c2b4b714ab79f25f3c3f6df257c0ddcb9f263881d004b50e287c50556ae4689b"
+  },
+  {
+    "path": "src/main/java/ru/innopolis/reviews/application/ClassificationService.java",
+    "bytes": 1294,
+    "sha256": "1e5bc8e4fac0a2a521cad89466ba8da8998ebeba17f2dc997ea97d3583ec69e3"
+  },
+  {
+    "path": "src/main/java/ru/innopolis/reviews/application/DependencyException.java",
+    "bytes": 322,
+    "sha256": "de47a8df212835c14d21d1bf7038085383e08771abc6dcb4ebf4ce07ef194bda"
+  },
+  {
+    "path": "src/main/java/ru/innopolis/reviews/application/InputException.java",
+    "bytes": 221,
+    "sha256": "9200a4408566f104c5456a57d9f08fa56459b8877f9ac755b7756fd64e34b817"
+  },
+  {
+    "path": "src/main/java/ru/innopolis/reviews/application/Metrics.java",
+    "bytes": 170,
+    "sha256": "0e68491798571c0ff58d52e0a7c9809be17f5c55a6b421ee90b08b8993c7541e"
+  },
+  {
+    "path": "src/main/java/ru/innopolis/reviews/application/QualityNotifier.java",
+    "bytes": 110,
+    "sha256": "14142749f8ef977127ea8305411d33e281aefa39a0e1db501e585c475e21edf2"
+  },
+  {
+    "path": "src/main/java/ru/innopolis/reviews/application/RequestValidator.java",
+    "bytes": 1202,
+    "sha256": "69106af4da399940a6f911feacff802b2535601f5f9fffd90ace9151c17c0171"
+  },
+  {
+    "path": "src/main/java/ru/innopolis/reviews/application/Result.java",
+    "bytes": 231,
+    "sha256": "52ba0cfffb27c6fc9ed8c46cef0f5df4aac8f1e3114655fe63aaa401bd6cdb53"
+  },
+  {
+    "path": "src/main/java/ru/innopolis/reviews/domain/Prediction.java",
+    "bytes": 119,
+    "sha256": "cb2c8a9271910c7f4049bfe6fa486c61cadf511b7d19f92488ab5af7ce7687de"
+  },
+  {
+    "path": "src/main/java/ru/innopolis/reviews/domain/Review.java",
+    "bytes": 126,
+    "sha256": "736b8210a3624b823a290599ed5726836776786ac8542c12d9502cc946267898"
+  },
+  {
+    "path": "src/main/java/ru/innopolis/reviews/domain/SentimentModel.java",
+    "bytes": 112,
+    "sha256": "83c61e26c61f38fb2195c8f3f7c63bd8671c9783f9b98d192f74a8d5d0ef9bdd"
+  },
+  {
+    "path": "src/main/java/ru/innopolis/reviews/domain/WeightedModel.java",
+    "bytes": 1418,
+    "sha256": "0c0434a1016a6b1c518343a21f147275acf02bc3facb52ad1b97deda3677fed4"
+  },
+  {
+    "path": "src/main/java/ru/innopolis/reviews/infrastructure/Config.java",
+    "bytes": 2718,
+    "sha256": "b544547d30543935bcf3c3c5695483a40a997734b0c609ae5f6aece3eabab3be"
+  },
+  {
+    "path": "src/main/java/ru/innopolis/reviews/infrastructure/Main.java",
+    "bytes": 1903,
+    "sha256": "ca62c9f3a6c0f9303d19a3c51827dd258e7b2ee90ed148c189a6bd36c71d5b14"
+  },
+  {
+    "path": "src/test/java/ru/innopolis/reviews/AdapterTest.java",
+    "bytes": 3491,
+    "sha256": "f8833fa34e19f36acf03cf5799eb4a6d22e5b49af5849cc3afdb1cac5df1ed4f"
+  },
+  {
+    "path": "src/test/java/ru/innopolis/reviews/DomainTest.java",
+    "bytes": 4562,
+    "sha256": "cc423f40afd2797f082fe967dea0fe303cf49dea3c2eb49a2c8c78e94e9688af"
+  },
+  {
+    "path": "src/test/java/ru/innopolis/reviews/HttpIntegrationTest.java",
+    "bytes": 9827,
+    "sha256": "a7d575627680d3df8414a7ffd987f57a8dee1e6fccf605ae4028437ae53d00ff"
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "timestamp": "2026-12-11T13:12:50.725Z",
+  "mermaidVersion": "12.4.1",
+  "diagrams": [
+    {
+      "file": "layered-architecture.md",
+      "diagramType": "flowchart-v2",
+      "status": "passed"
+    },
+    {
+      "file": "c4-container.md",
+      "diagramType": "c4",
+      "status": "passed"
+    },
+    {
+      "file": "c4-component.md",
+      "diagramType": "c4",
+      "status": "passed"
+    }
+  ]
+}

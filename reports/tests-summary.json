@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-12-11T13:11:49.870429+00:00",
+  "os": "Darwin",
+  "architecture": "arm64",
+  "command": "sh scripts/test.sh",
+  "compiler_flags": "-Xlint:all -Werror",
+  "tests": 61,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "passed": 61
+}
